@@ -1,2 +1,3 @@
-# ml-pipeline
-PyTorch training code and Airflow pipeline, tracked in MLflow
+# training
+
+PyTorch training code for AI Platform Lab. Each run is tracked in MLflow.
