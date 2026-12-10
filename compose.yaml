@@ -1,0 +1,33 @@
+# Run it in the VM with `sudo docker compose run --rm train`. The README says how to change the settings.
+# KICS checks turned off here: "Healthcheck Not Set", since training is a job that exits when it ends, and "Shared
+# Volumes Between Containers", which flags the data volume though only this service uses it.
+# kics-scan disable=698ed579-b239-4f8f-a388-baa4bcb13ef8,8c978947-0ff6-485c-b0c2-0bfca6026466
+services:
+  train:
+    # Compose builds the image from the Dockerfile next to this file.
+    build: .
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      # The image has no home folder for uid 10001.
+      HOME: /tmp
+      # MLflow's name on the platform network. MLflow accepts this Host header.
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      # MLflow sends usage data to its developers unless this is set:
+      # https://mlflow.org/docs/latest/community/usage-tracking/
+      MLFLOW_DISABLE_TELEMETRY: "true"
+    # Keeps the download, so later runs skip it.
+    volumes:
+      - data:/data
+    # No ports. Training reaches MLflow over the platform network.
+    networks: [platform]
+
+volumes:
+  data:
+
+# The infra playbook creates this network.
+networks:
+  platform:
+    external: true

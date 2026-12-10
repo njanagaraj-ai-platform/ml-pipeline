@@ -1,0 +1,42 @@
+[project]
+name = "training"
+version = "0.1.0"
+description = "Train a small Fashion-MNIST classifier and log it to MLflow"
+requires-python = ">=3.14"
+dependencies = [
+    "mlflow-skinny==3.18.0",
+    # mlflow-skinny leaves these out. mlflow.pytorch imports pandas, and MLflow needs scipy to record the model's
+    # input and output shapes.
+    "pandas==3.1.2",
+    "scipy==1.18.1",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+# Take torch and torchvision from PyTorch's CPU-only index. Their Linux builds on PyPI pull in several GB of CUDA
+# libraries: https://docs.astral.sh/uv/guides/integration/pytorch/
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+# Skip releases less than a week old, like Dependabot's cooldown, so a hijacked release is likely caught first:
+# https://docs.astral.sh/uv/reference/settings/#exclude-newer
+[tool.uv]
+exclude-newer = "7 days"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
