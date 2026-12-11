@@ -72,7 +72,9 @@ def main():
     parser.add_argument("--batch-size", type=int, default=64)
     # The quickstart's 1e-3 reaches 65% accuracy in 5 epochs. 0.1 reaches about 87%.
     parser.add_argument("--lr", type=float, default=0.1, help="learning rate")
-    parser.add_argument("--seed", type=int, default=0, help="the same seed and settings give the same model")
+    parser.add_argument(
+        "--seed", type=int, default=0, help="seed for the random numbers, so the same settings give the same model"
+    )
     parser.add_argument("--data", default="/data", help="folder for the Fashion-MNIST download")
     args = parser.parse_args()
 
