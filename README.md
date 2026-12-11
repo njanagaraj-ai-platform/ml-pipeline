@@ -29,7 +29,7 @@ To change the settings, add them to the command, for example `sudo docker compos
 | `--epochs` | 5 | How many times training goes through all 60,000 images |
 | `--batch-size` | 64 | How many images go into each training step |
 | `--lr` | 0.1 | Learning rate: how big each step is |
-| `--seed` | 0 | The same seed and settings give the same model |
+| `--seed` | 0 | Seeds the random numbers, so the same settings give the same model |
 
 ## How it connects
 
@@ -51,5 +51,5 @@ uv run pytest
 The tests train on random images, so they need no download and no MLflow server. CI runs them, pre-commit, a gitleaks
 scan of the whole history, and a check that the image builds and starts.
 
-To change a dependency, edit `pyproject.toml` and run `uv lock`. uv skips releases less than a week old, like
-Dependabot, and takes PyTorch from its CPU-only index.
+To change a dependency, edit `pyproject.toml` and run `uv lock`. uv skips releases less than a week old, as
+Dependabot does, and takes PyTorch from its CPU-only index.

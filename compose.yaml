@@ -1,10 +1,9 @@
 # Run it in the VM with `sudo docker compose run --rm train`. The README says how to change the settings.
-# KICS checks turned off here: "Healthcheck Not Set", since training is a job that exits when it ends, and "Shared
-# Volumes Between Containers", which flags the data volume though only this service uses it.
+# This turns off two KICS rules. "Healthcheck Not Set" doesn't fit a job that exits when it ends. "Shared Volumes
+# Between Containers" flags the data volume, though only this service uses it.
 # kics-scan disable=698ed579-b239-4f8f-a388-baa4bcb13ef8,8c978947-0ff6-485c-b0c2-0bfca6026466
 services:
   train:
-    # Compose builds the image from the Dockerfile next to this file.
     build: .
     read_only: true
     tmpfs: [/tmp]
