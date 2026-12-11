@@ -2,7 +2,7 @@
 name = "training"
 version = "0.1.0"
 description = "Train a small Fashion-MNIST classifier and log it to MLflow"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "mlflow-skinny==3.18.0",
     # mlflow-skinny leaves these out. mlflow.pytorch imports pandas, and MLflow needs scipy to record the model's
